@@ -1,7 +1,13 @@
 import re
+import nltk
 from nltk.corpus import stopwords
 
-stop_words = set(stopwords.words('english'))
+try:
+    stop_words = set(stopwords.words('english'))
+except LookupError:
+    nltk.download('stopwords')
+    stop_words = set(stopwords.words('english'))
+
 
 def clean_text(text):
     text = text.lower()
@@ -9,6 +15,9 @@ def clean_text(text):
 
     words = text.split()
 
-    words = [word for word in words if word not in stop_words]
+    words = [
+        word for word in words
+        if word not in stop_words
+    ]
 
     return " ".join(words)

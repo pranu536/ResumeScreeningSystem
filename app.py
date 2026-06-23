@@ -1,3 +1,9 @@
+import nltk
+
+# Download required NLTK data on Render
+nltk.download('stopwords')
+nltk.download('punkt')
+
 from flask import Flask, render_template, request
 import os
 import matplotlib.pyplot as plt
